@@ -3,21 +3,98 @@
     "json_schema": {
       "type": "object",
       "properties": {
-        "document_type": {
+        "name": {
           "type": "string",
-          "description": "An overarching category for the type of document (e.g. invoice, purchase order, etc.)"
+          "description": "Full name of the candidate"
         },
-        "summary": {
-          "type": "string",
-          "description": "A 2-3 sentence summary describing the content of the document"
+        "email": {
+          "type": ["string", "null"],
+          "description": "Email address of the candidate"
         },
-        "key_points": {
+        "phone": {
+          "type": ["string", "null"],
+          "description": "Phone number of the candidate"
+        },
+        "target_position": {
+          "type": ["string", "null"],
+          "description": "The job position the candidate is seeking"
+        },
+        "skills": {
           "type": "array",
           "items": { "type": "string" },
-          "description": "A list of key points or insights from the document"
+          "description": "List of technical and professional skills (programming languages, frameworks, tools, certifications)"
+        },
+        "experience": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "Project or job title"
+              },
+              "organization": {
+                "type": ["string", "null"],
+                "description": "Company or organization name"
+              },
+              "start_date": {
+                "type": ["string", "null"],
+                "description": "Start date (e.g., 2024.01 or January 2024)"
+              },
+              "end_date": {
+                "type": ["string", "null"],
+                "description": "End date or 'Present' if current"
+              },
+              "description": {
+                "type": "string",
+                "description": "Description of responsibilities, achievements, and technologies used"
+              }
+            },
+            "required": ["title", "organization", "start_date", "end_date", "description"]
+          },
+          "description": "Work experience and project history"
+        },
+        "education": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "institution": {
+                "type": "string",
+                "description": "Name of the school or university"
+              },
+              "degree": {
+                "type": ["string", "null"],
+                "description": "Degree type (e.g., Bachelor's, Master's)"
+              },
+              "field_of_study": {
+                "type": ["string", "null"],
+                "description": "Major or field of study"
+              },
+              "start_date": {
+                "type": ["string", "null"],
+                "description": "Start date of education"
+              },
+              "end_date": {
+                "type": ["string", "null"],
+                "description": "End date or expected graduation date"
+              },
+              "gpa": {
+                "type": ["string", "null"],
+                "description": "Grade point average if mentioned"
+              },
+              "courses": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Relevant coursework"
+              }
+            },
+            "required": ["institution", "degree", "field_of_study", "start_date", "end_date", "gpa", "courses"]
+          },
+          "description": "Educational background"
         }
       },
-      "required": ["document_type", "summary", "key_points"]
+      "required": ["name", "email", "phone", "target_position", "skills", "experience", "education"]
     },
     "settings": {
       "extraction_mode": "PREMIUM",
